@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c202d">
+<meta name="description" content="A 48-second ERP walkthrough and a hands-on example of split shipments and payment holds.">
+<title>ERP Workbench · Two orders in one carton</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="workflow.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<header><div class="shell">
+  <a class="brand" href="./"><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#63dcbb" d="M0 32V0h32Z"/><path fill="#5099f2" d="M4 36h32V4Z"/></svg> ERP Workbench</a>
+  <nav><a href="#try" data-zh="模拟装箱">Try packing</a><a href="https://github.com/Cata-Lnitc/erp-workbench-demo" aria-label="GitHub repository">GitHub ↗</a><button id="lang" type="button" data-zh="English">中文</button></nav>
+</div></header>
+<main class="shell">
+ <div class="headline">
+  <h1 data-zh="两张订单，一个纸箱">Two orders in one carton</h1>
+  <small data-zh="操作实录　/　48 秒">WALKTHROUGH　/　00:48</small>
+ </div>
+ <div class="screen">
+  <div class="frame">
+   <video id="film" aria-label="ERP Workbench · English and Chinese captions" class="film" src="media/demo.mp4" controls autoplay muted playsinline preload="auto" poster="media/cover.jpg" aria-describedby="description"></video>
+   <button id="resume" hidden data-zh="▶　播放实录">▶　Play video</button>
+  </div>
+  <aside>
+   <h2 data-zh="视频章节">Chapters</h2>
+   <div id="chapters"></div>
+   <a href="media/demo.mp4" download="erp-workbench-demo.mp4" class="download" data-zh="↓　下载 MP4 · 5.1 MiB">↓　Download MP4 · 5.1 MiB</a>
+  </aside>
+ </div>
+ <p id="description" data-zh="虚构订单 · 模拟物流 · 中英文字幕 · 无声录屏">Fictional orders · Simulated carrier · English and Chinese captions · Silent recording</p>
+ <section id="try">
+  <small data-zh="动手试一试">INTERACTIVE EXAMPLE</small>
+  <h2 data-zh="第一批能发几件？">What ships in the first batch?</h2>
+  <p data-zh="两张订单各有 3 件。调节第一张订单的核销金额和装箱数量，观察两批货的分配。">Both orders contain three panels. Change the payment applied to the first order and choose how many panels to pack.</p>
+  <div class="experiment">
+   <div class="inputs">
+    <label for="paid"><span data-zh="SO-1048 · 已核销金额">SO-1048 · Payment applied</span><output id="money" for="paid"></output></label>
+    <input type="range" id="paid" min="0" max="100" step="10" value="40">
+    <label for="qty"><span data-zh="SO-1048 · 第一批件数">SO-1048 · Panels in batch 1</span><output id="pieces" for="qty"></output></label>
+    <input type="range" id="qty" min="1" max="3" step="1" value="1">
+    <button id="clear" data-zh="核销至全额">Apply full payment</button>
+    <button id="reset" data-zh="重置">Reset</button>
+   </div>
+   <div class="receipt" aria-live="polite">
+    <div class="line"><small data-zh="第一批 · 装箱预览">BATCH 1　/　PACKING PREVIEW</small><b id="state"></b></div>
+    <div class="line"><span>SO-1048</span><strong id="first"></strong></div>
+    <div class="line"><span>SO-1049</span><strong>3</strong></div>
+    <div class="line total"><span data-zh="合计件数">Total panels</span><strong id="total"></strong></div>
+    <div id="result"></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="shell"><span data-zh="独立模拟，数据仅保留在当前页面。">This example runs entirely in your browser.</span><a href="https://github.com/Cata-Lnitc/erp-workbench-demo/blob/main/ENGINEERING.md" data-zh="工程设计 ↗">Engineering notes ↗</a></footer>
+</body></html>
